@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h2>Find Quality Motorcycle Parts</h2>
+        <p>Search spare parts, accessories, electrical components, engine parts, and brake system products.</p>
+    </div>
+    <a class="cart-button" href="{{ url_for('cart') }}">Cart: {{ cart_count }} items</a>
+</section>
+
+<section class="filter-panel">
+    <form method="GET">
+        <input type="text" name="search" value="{{ search }}" placeholder="Search by product, SKU, or description...">
+        <select name="category">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+            <option value="{{ cat.category }}" {% if selected_category == cat.category %}selected{% endif %}>
+                {{ cat.category }}
+            </option>
+            {% endfor %}
+        </select>
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<section class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+        <div class="product-image">
+            {% if product.id == 1 %}
+            <img src="{{ url_for('static', filename='images/engine_filter.png') }}">
+            {% elif product.id == 2 %}
+            <img src="{{ url_for('static', filename='images/brake_pads.png') }}">
+            {% elif product.id == 3 %}
+            <img src="{{ url_for('static', filename='images/chain_kit.png') }}">
+            {% elif product.id == 4 %}
+            <img src="{{ url_for('static', filename='images/spark_plug.png') }}">
+            {% elif product.id == 5 %}
+            <img src="{{ url_for('static', filename='images/led_light.png') }}">
+            {% else %}
+            <img src="{{ url_for('static', filename='images/battery.png') }}">
+            {% endif %}
+        </div>
+        <span class="sku">{{ product.sku }}</span>
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <div class="product-meta">
+            <strong>¥{{ "%.2f"|format(product.price) }}</strong>
+            <span class="{% if product.stock <= 10 %}low-stock{% endif %}">
+                Stock: {{ product.stock }}
+            </span>
+        </div>
+        <div class="card-actions">
+            <a href="{{ url_for('product_detail', product_id=product.id) }}">View</a>
+            <form method="POST" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit">Add to Cart</button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <p>No products found.</p>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,82 @@
+[
+  {
+    "sku": "MP-001",
+    "name": "Engine Oil Filter",
+    "category": "Engine Parts",
+    "price": 18.5,
+    "stock": 120,
+    "description": "High-quality oil filter for motorcycle engine protection."
+  },
+  {
+    "sku": "MP-002",
+    "name": "Brake Pad Set",
+    "category": "Brake System",
+    "price": 45.0,
+    "stock": 42,
+    "description": "Durable brake pads designed for strong braking performance."
+  },
+  {
+    "sku": "MP-003",
+    "name": "Motorcycle Chain Kit",
+    "category": "Transmission",
+    "price": 88.0,
+    "stock": 15,
+    "description": "Chain and sprocket kit for smooth power transmission."
+  },
+  {
+    "sku": "MP-004",
+    "name": "Spark Plug",
+    "category": "Engine Parts",
+    "price": 12.0,
+    "stock": 200,
+    "description": "Reliable spark plug for efficient ignition and engine performance."
+  },
+  {
+    "sku": "MP-005",
+    "name": "LED Headlight",
+    "category": "Electrical",
+    "price": 75.0,
+    "stock": 33,
+    "description": "Bright LED headlight for improved night visibility."
+  },
+  {
+    "sku": "MP-006",
+    "name": "Motorcycle Battery",
+    "category": "Electrical",
+    "price": 160.0,
+    "stock": 18,
+    "description": "Long-lasting battery for reliable motorcycle starting power."
+  },
+  {
+    "sku": "MP-007",
+    "name": "Throttle Cable",
+    "category": "Control System",
+    "price": 22.0,
+    "stock": 25,
+    "description": "Smooth throttle cable replacement for better control."
+  },
+  {
+    "sku": "MP-008",
+    "name": "Helmet Visor",
+    "category": "Accessories",
+    "price": 25.0,
+    "stock": 65,
+    "description": "Clear helmet visor for rider safety and visibility."
+  },
+  {
+    "sku": "MP-009",
+    "name": "Air Filter",
+    "category": "Engine Parts",
+    "price": 20.0,
+    "stock": 80,
+    "description": "Air filter designed to protect engine intake system."
+  },
+  {
+    "sku": "MP-010",
+    "name": "Rear View Mirror Set",
+    "category": "Accessories",
+    "price": 35.0,
+    "stock": 50,
+    "description": "Universal rear view mirrors for safer road visibility."
+  }
+]

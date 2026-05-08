@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="stats-grid">
+    <div class="stat-card">
+        <span>Total Products</span>
+        <strong>{{ total_products }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Total Stock</span>
+        <strong>{{ total_stock }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Inventory Value</span>
+        <strong>¥{{ "%.2f"|format(inventory_value) }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Total Orders</span>
+        <strong>{{ total_orders }}</strong>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Admin Product Management</h2>
+        <a class="primary-link" href="{{ url_for('admin_add_product') }}">Add Product</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>SKU</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Value</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.sku }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category }}</td>
+                <td>¥{{ "%.2f"|format(product.price) }}</td>
+                <td>{{ product.stock }}</td>
+                <td>¥{{ "%.2f"|format(product.price * product.stock) }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('admin_edit_product', product_id=product.id) }}">Edit</a>
+                    <form method="POST" action="{{ url_for('admin_delete_product', product_id=product.id) }}" onsubmit="return confirmDelete();">
+                        <button class="danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

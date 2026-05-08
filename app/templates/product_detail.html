@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="detail-card">
+    <div class="detail-image">
+        {% if product.id == 1 %}
+        <img src="{{ url_for('static', filename='images/engine_filter.png') }}">
+        {% elif product.id == 2 %}
+        <img src="{{ url_for('static', filename='images/brake_pads.png') }}">
+        {% elif product.id == 3 %}
+        <img src="{{ url_for('static', filename='images/chain_kit.png') }}">
+        {% elif product.id == 4 %}
+        <img src="{{ url_for('static', filename='images/spark_plug.png') }}">
+        {% elif product.id == 5 %}
+        <img src="{{ url_for('static', filename='images/led_light.png') }}">
+        {% else %}
+        <img src="{{ url_for('static', filename='images/battery.png') }}">
+        {% endif %}
+    </div>
+    <div>
+        <span class="sku">{{ product.sku }}</span>
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.description }}</p>
+        <p><strong>Category:</strong> {{ product.category }}</p>
+        <p><strong>Stock:</strong> {{ product.stock }}</p>
+        <h3>¥{{ "%.2f"|format(product.price) }}</h3>
+
+        <form method="POST" action="{{ url_for('add_to_cart', product_id=product.id) }}" class="quantity-form">
+            <label>Quantity</label>
+            <input type="number" name="quantity" min="1" max="{{ product.stock }}" value="1">
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

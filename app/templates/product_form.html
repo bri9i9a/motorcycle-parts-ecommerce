@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-card">
+    <h2>{{ "Edit Product" if product else "Add New Product" }}</h2>
+
+    <form method="POST" class="form">
+        <label>SKU</label>
+        <input type="text" name="sku" required value="{{ product.sku if product else '' }}" placeholder="MP-011">
+
+        <label>Name</label>
+        <input type="text" name="name" required value="{{ product.name if product else '' }}">
+
+        <label>Category</label>
+        <input type="text" name="category" required value="{{ product.category if product else '' }}">
+
+        <label>Price</label>
+        <input type="number" name="price" step="0.01" min="0" required value="{{ product.price if product else 0 }}">
+
+        <label>Stock</label>
+        <input type="number" name="stock" min="0" required value="{{ product.stock if product else 0 }}">
+
+        <label>Description</label>
+        <textarea name="description" required>{{ product.description if product else '' }}</textarea>
+
+        <button type="submit">{{ "Update Product" if product else "Add Product" }}</button>
+    </form>
+</section>
+{% endblock %}
